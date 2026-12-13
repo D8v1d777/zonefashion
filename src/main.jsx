@@ -86,16 +86,16 @@ function App() {
             <a className="wordmark" href="#top" aria-label="ZØNE home">Z<span>Ø</span>NE</a>
             <nav className="nav-links" aria-label="Main navigation">
               <a href="#archive" data-editable>Collection</a>
-              <a href="#runway" data-editable>Architectural study</a>
+              <a href="#runway" data-editable>The form</a>
               <a href="#runway" data-editable>Spatial archive</a>
               <a href="#archive" data-editable>The atelier</a>
             </nav>
           </header>
 
           <div className="hero-copy">
-            <p className="eyebrow"><span>01—04</span> / studio zone / seoul—global</p>
-            <h1 data-editable>Architectural<br /><em>form</em> // study 01</h1>
-            <p className="hero-description" data-editable>An interactive exploration of physical tailoring, shadow cast, and brutalist volume. Crafted for the nomadic silhouette.</p>
+            <p className="eyebrow">ZØNE / seoul—global</p>
+            <h1 data-editable>Architectural<br /><em>form</em></h1>
+            <p className="hero-description" data-editable>Sharp tailoring, soft movement, and a little tension. Made for the way you move through the city.</p>
           </div>
 
           <div className="hero-meta meta-left"><span>SCROLL TO DESCEND</span><span className="scroll-line" /></div>
@@ -106,35 +106,30 @@ function App() {
       <section className="manifesto-section" data-reveal>
         <div className="section-index">[ 02 — 04 ]</div>
         <div className="manifesto-statement">
-          <p className="eyebrow">A wardrobe is a coordinate</p>
-          <h2 data-editable>Cut from the<br /><span>space between</span><br />body + building.</h2>
+          <p className="eyebrow">Clothes with a point of view</p>
+          <h2 data-editable>Clothes that hold<br /><span>their shape</span><br />in real life.</h2>
         </div>
         <div className="manifesto-side">
-          <p data-editable>ZØNE treats clothing as a portable room: a shelter, a shadow, a signal. Each piece is engineered to interrupt the everyday frame.</p>
-          <a className="text-link" href="#archive" data-editable>View the archive <span>↘</span></a>
+          <p data-editable>ZØNE makes pieces that feel sharp without trying too hard. Strong lines, easy movement, nothing extra.</p>
+          <a className="text-link" href="#archive" data-editable>See the pieces <span>↘</span></a>
         </div>
       </section>
 
       <section className="runway-section" id="runway" data-reveal>
-        <div className="section-topline"><span>[ 03 — 04 ] / motion study</span><span>runway transmission / 05 sec</span></div>
         <div className="runway-stage">
           <video className="runway-video" autoPlay muted loop playsInline poster="/assets/runway-reference.jpg" src="/assets/zone-runway.mp4" aria-label="Fashion model walking toward camera in a brutalist corridor" />
-          <div className="runway-overlay" aria-hidden="true"><span>LIVE</span><span>01:04:17:09</span></div>
-          <div className="runway-caption"><span className="eyebrow">Look 01 / forward motion</span><p data-editable>Make the entrance<br /><em>architectural.</em></p></div>
         </div>
         <div className="giant-mark" aria-label="ZØNE">Z<span>Ø</span>NE</div>
-        <div className="runway-footer"><span>Model / ZN—01</span><span>Crop / Volume / Pace</span><span>Scroll for garments ↓</span></div>
       </section>
 
       <section className="archive-section" id="archive" data-reveal>
         <div className="archive-header">
           <div>
-            <p className="eyebrow">[ 04 — 04 ] / the atelier</p>
-            <h2 data-editable>Objects in<br /><em>motion.</em></h2>
+            <p className="eyebrow">The pieces</p>
+            <h2 data-editable>Made to<br /><em>move.</em></h2>
           </div>
           <div className="archive-intro">
-            <p data-editable>Three studies from the ZØNE wardrobe. Hover to inspect the cut; select a look to hold its signal.</p>
-            <span className="archive-count">03 / 03</span>
+            <p data-editable>Three ZØNE pieces. Pick one and take a closer look.</p>
           </div>
         </div>
         <div className="look-grid">
@@ -161,7 +156,7 @@ function App() {
             </article>
           ))}
         </div>
-        <div className="archive-end"><span>End of transmission</span><a href="#top" className="back-top">Return to top <span>↑</span></a></div>
+        <div className="archive-end"><span>That’s all for now</span><a href="#top" className="back-top">Back to top <span>↑</span></a></div>
       </section>
 
       <footer className="site-footer"><span>© 2026 ZØNE STUDIO</span><span>FORM IS A SIGNAL.</span><span>SEOUL / GLOBAL</span></footer>
