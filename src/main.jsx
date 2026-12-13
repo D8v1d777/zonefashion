@@ -33,11 +33,7 @@ const looks = [
 
 function App() {
   const heroRef = useRef(null);
-  const [editing, setEditing] = useState(false);
-  const [immersive, setImmersive] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
   const [activeLook, setActiveLook] = useState('01');
-  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const onMove = (event) => {
@@ -75,27 +71,8 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const toggleEdit = () => {
-    const next = !editing;
-    setEditing(next);
-    document.body.classList.toggle('is-editing', next);
-    if (!next) {
-      localStorage.setItem('zone-copy', document.querySelector('[data-copy-root]')?.innerHTML || '');
-      setSaved(true);
-      window.setTimeout(() => setSaved(false), 1800);
-    }
-  };
-
-  useEffect(() => {
-    const savedCopy = localStorage.getItem('zone-copy');
-    if (savedCopy) {
-      const node = document.querySelector('[data-copy-root]');
-      if (node) node.innerHTML = savedCopy;
-    }
-  }, []);
-
   return (
-    <main data-copy-root className={immersive ? 'immersive-mode' : ''}>
+    <main>
       <div className="progress-bar" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 
@@ -113,30 +90,16 @@ function App() {
               <a href="#runway" data-editable>Spatial archive</a>
               <a href="#archive" data-editable>The atelier</a>
             </nav>
-            <div className="nav-actions">
-              <button className="micro-pill" onClick={() => setImmersive((value) => !value)}>
-                <span className="status-dot" /> {immersive ? 'Exit immersive view' : 'Enter immersive view'}
-              </button>
-              <button className={`micro-pill ${soundOn ? 'active' : ''}`} onClick={() => setSoundOn((value) => !value)}>
-                <span className="wave-icon">{soundOn ? ')))' : '))'}</span> 3D audio: {soundOn ? 'on' : 'off'}
-              </button>
-            </div>
           </header>
 
           <div className="hero-copy">
             <p className="eyebrow"><span>01—04</span> / studio zone / seoul—global</p>
             <h1 data-editable>Architectural<br /><em>form</em> // study 01</h1>
             <p className="hero-description" data-editable>An interactive exploration of physical tailoring, shadow cast, and brutalist volume. Crafted for the nomadic silhouette.</p>
-            <div className="hero-ctas">
-              <a className="button button-outline" href="#runway" data-editable><span>[</span> enter the next frame <span>]</span></a>
-              <button className="button button-solid" onClick={toggleEdit}>{editing ? 'Save edits' : 'Edit copy'}</button>
-            </div>
-            <p className="edit-note">{saved ? 'COPY SAVED LOCALLY' : editing ? 'CLICK ANY LABEL TO REWRITE IT' : 'Use edit mode to tailor the language'}</p>
           </div>
 
           <div className="hero-meta meta-left"><span>SCROLL TO DESCEND</span><span className="scroll-line" /></div>
           <div className="hero-meta meta-right"><span>37° 33′ 58″ N</span><span>126° 58′ 41″ E</span></div>
-          <div className="hero-corner-mark" aria-hidden="true">✦</div>
         </div>
       </section>
 
